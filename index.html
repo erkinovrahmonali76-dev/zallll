@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AKOSH FIT — Premium Fitness Platformasi</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#060913',
+              900: '#0B1120',
+              800: '#11192E',
+              700: '#192442',
+            },
+            electric: '#3B82F6',
+            neon: '#8B5CF6',
+            cyanGlow: '#06B6D4',
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #060913;
+      color: #F8FAFC;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Mesh Background */
+    .bg-mesh {
+      background-image:
+        radial-gradient(at 15% 10%, rgba(59, 130, 246, 0.16) 0px, transparent 50%),
+        radial-gradient(at 85% 15%, rgba(139, 92, 246, 0.15) 0px, transparent 50%),
+        radial-gradient(at 50% 90%, rgba(6, 182, 212, 0.10) 0px, transparent 55%);
+    }
+
+    /* Glassmorphism Surface */
+    .glass-card {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+    }
+
+    .glass-card-hover {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-card-hover:hover {
+      border-color: rgba(59, 130, 246, 0.35);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px -12px rgba(59, 130, 246, 0.2);
+    }
+
+    /* Gradient Text */
+    .text-gradient {
+      background: linear-gradient(135deg, #60A5FA 0%, #A78BFA 55%, #22D3EE 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060913;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3B82F6;
+    }
+
+    /* Custom Animated Checkbox */
+    .custom-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.8);
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+    .custom-checkbox:hover {
+      border-color: #3B82F6;
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
+    }
+    .custom-checkbox:checked {
+      background: linear-gradient(135deg, #10B981, #059669);
+      border-color: #10B981;
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.45);
+    }
+    .custom-checkbox:checked::after {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 3px;
+      width: 6px;
+      height: 12px;
+      border: solid white;
+      border-width: 0 2.5px 2.5px 0;
+      transform: rotate(45deg);
+    }
+
+    /* SVG Motion Demo Animations */
+    @keyframes benchPress {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-16px); }
+    }
+    @keyframes squatMotion {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(15px); }
+    }
+    @keyframes curlMotion {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-55deg); }
+    }
+    @keyframes pulseMuscle {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+    .anim-press { animation: benchPress 2.4s ease-in-out infinite; }
+    .anim-squat { animation: squatMotion 2.6s ease-in-out infinite; }
+    .anim-curl { transform-origin: 48px 52px; animation: curlMotion 2.2s ease-in-out infinite; }
+    .anim-muscle { transform-origin: center; animation: pulseMuscle 2s ease-in-out infinite; }
+
+    /* Progress Ring Transition */
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body class="bg-mesh min-h-screen flex flex-col lg:flex-row selection:bg-blue-500 selection:text-white">
+
+  <!-- Confetti Canvas for 100% Celebration -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- DESKTOP SIDEBAR -->
+  <aside class="hidden lg:flex lg:w-72 lg:flex-col lg:fixed lg:inset-y-0 z-30 glass-card border-r border-white/10">
+    <!-- Brand Header -->
+    <div class="p-6 flex items-center gap-3.5 border-b border-white/10">
+      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-600 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-500/30">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="font-display font-extrabold text-xl tracking-tight text-white">AKOSH <span class="text-gradient">FIT</span></h1>
+        <p class="text-[11px] font-medium text-slate-400 tracking-wider uppercase">Pro Strength OS</p>
+      </div>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav class="flex-1 px-4 py-6 space-y-2">
+      <button onclick="switchTab('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-sm font-semibold transition-all bg-blue-600/20 text-blue-400 border border-blue-500/30">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+        Bosh sahifa
+      </button>
+
+      <button onclick="switchTab('schedule')" data-nav="schedule" class="nav-btn w-full flex items-center justify-between px-4 py-3.5 rounded-2xl text-sm font-semibold text-slate-400 hover:text-white hover:bg-white/5 transition-all">
+        <span class="flex items-center gap-3.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+          Shaxsiy jadval
+        </span>
+        <span id="sidebar-week-badge" class="text-xs px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">Hafta 1</span>
+      </button>
+
+      <button onclick="switchTab('catalog')" data-nav="catalog" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-sm font-semibold text-slate-400 hover:text-white hover:bg-white/5 transition-all">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+        Mashqlar katalogi
+      </button>
+
+      <button onclick="switchTab('calendar')" data-nav="calendar" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-sm font-semibold text-slate-400 hover:text-white hover:bg-white/5 transition-all">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        Kalendar va Tarix
+      </button>
+    </nav>
+
+    <!-- User Mini Card & Reset -->
+    <div class="p-4 border-t border-white/10 space-y-3">
+      <div class="p-3.5 rounded-2xl bg-gradient-to-r from-blue-950/80 to-purple-950/60 border border-white/10">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-semibold text-blue-300" id="sidebar-level-tag">Beginner • Strength</span>
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        </div>
+        <p class="text-xs text-slate-300">Boshlanish: <strong class="text-white" id="sidebar-time-tag">17:30</strong> (45–90 daq)</p>
+      </div>
+      <button onclick="openResetModal()" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-rose-400 hover:text-white hover:bg-rose-500/20 border border-rose-500/20 transition-all flex items-center justify-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        Rejani qayta boshlash
+      </button>
+    </div>
+  </aside>
+
+  <!-- MOBILE TOP HEADER -->
+  <header class="lg:hidden sticky top-0 z-30 glass-card border-b border-white/10 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-md shadow-blue-500/30">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      </div>
+      <div>
+        <span class="font-display font-extrabold text-lg tracking-tight text-white">AKOSH <span class="text-gradient">FIT</span></span>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <span id="mobile-week-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">Hafta 1</span>
+      <button onclick="openResetModal()" title="Rejani qayta boshlash" class="p-2 rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/20">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-1 lg:pl-72 pb-24 lg:pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 lg:pt-8">
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 1: BOSH SAHIFA (DASHBOARD)                                       -->
+      <!-- ===================================================================== -->
+      <section id="view-dashboard" class="view-section space-y-6">
+        <!-- Top Welcome & Date Banner -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+          <div class="absolute -right-12 -top-12 w-56 h-56 bg-blue-500/20 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute right-24 -bottom-16 w-56 h-56 bg-purple-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/15 border border-blue-400/25 text-blue-300 text-xs font-semibold mb-3">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                <span id="live-date-uz">Bugungi sana yuklanmoqda...</span>
+              </div>
+              <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+                Xush kelibsiz, <span class="text-gradient">Akosh!</span> 💪
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-xl">
+                Bugun kuchingizni oshirish uchun ajoyib kun. Tanlangan kunlar bo‘yicha mashqlarni bajaring va keyingi haftaga o‘ting!
+              </p>
+            </div>
+
+            <!-- Next Workout Countdown Card -->
+            <div class="glass-card rounded-2xl p-4 sm:p-5 border border-purple-500/30 bg-gradient-to-br from-slate-900/90 to-purple-950/40 min-w-[250px]">
+              <div class="flex items-center gap-2 text-xs font-semibold text-purple-300 uppercase tracking-wider mb-1">
+                <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Keyingi mashg‘ulot vaqti
+              </div>
+              <div id="next-workout-day" class="text-lg sm:text-xl font-display font-bold text-white">Dushanba, 17:30</div>
+              <div id="next-workout-countdown" class="text-xs text-cyan-300 font-medium mt-1">Davomiyligi: 45–90 daqiqa</div>
+              <button onclick="switchTab('schedule')" class="mt-3 w-full py-2 px-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white text-xs font-bold shadow-lg shadow-blue-600/25 transition-all">
+                Jadvalni ochish →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Stats Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+          <!-- KPI 1: Current Week -->
+          <div class="glass-card glass-card-hover rounded-2xl p-5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Joriy bosqich</span>
+              <div class="w-9 h-9 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+              </div>
+            </div>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span id="dash-week-num" class="text-3xl font-display font-extrabold text-white">1-Hafta</span>
+              <span id="dash-goal-label" class="text-xs font-semibold text-blue-400">Strength</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1.5" id="dash-days-summary">3 kun/hafta (Dush, Chorsh, Jum)</p>
+          </div>
+
+          <!-- KPI 2: Completed Exercises -->
+          <div class="glass-card glass-card-hover rounded-2xl p-5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Bajarilgan mashqlar</span>
+              <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+            </div>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span id="dash-completed-count" class="text-3xl font-display font-extrabold text-white">0 / 12</span>
+              <span class="text-xs font-semibold text-emerald-400">mashq</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1.5">7 ta mushak guruhi qamrab olingan</p>
+          </div>
+
+          <!-- KPI 3: Estimated Calories / Sets -->
+          <div class="glass-card glass-card-hover rounded-2xl p-5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Sarflangan energiya</span>
+              <div class="w-9 h-9 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>
+              </div>
+            </div>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span id="dash-kcal-count" class="text-3xl font-display font-extrabold text-white">0</span>
+              <span class="text-xs font-semibold text-purple-400">kkal</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1.5">Haftalik aktiv mashg‘ulot bo‘yicha</p>
+          </div>
+
+          <!-- KPI 4: Completed Weeks Streak -->
+          <div class="glass-card glass-card-hover rounded-2xl p-5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Yakunlangan haftalar</span>
+              <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+              </div>
+            </div>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span id="dash-history-count" class="text-3xl font-display font-extrabold text-white">0</span>
+              <span class="text-xs font-semibold text-cyan-400">hafta</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1.5">Intizom darajasi: Yuqori</p>
+          </div>
+        </div>
+
+        <!-- Middle Row: Progress Circle + Weekly Activity Chart -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Progress Circle Card -->
+          <div class="lg:col-span-5 glass-card rounded-3xl p-6 flex flex-col items-center justify-between text-center">
+            <div class="w-full flex items-center justify-between mb-2">
+              <h3 class="font-display font-bold text-lg text-white">Haftalik Progress</h3>
+              <span id="progress-status-pill" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/25">Jarayonda</span>
+            </div>
+
+            <!-- SVG Circular Ring -->
+            <div class="relative w-48 h-48 my-4 flex items-center justify-center">
+              <svg class="w-48 h-48" viewBox="0 0 180 180">
+                <defs>
+                  <linearGradient id="progressGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#3B82F6"/>
+                    <stop offset="50%" stop-color="#8B5CF6"/>
+                    <stop offset="100%" stop-color="#10B981"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="90" cy="90" r="74" stroke="rgba(255,255,255,0.07)" stroke-width="14" fill="none"/>
+                <circle id="dash-progress-ring" class="progress-ring-circle" cx="90" cy="90" r="74" stroke="url(#progressGrad)" stroke-width="14" stroke-linecap="round" fill="none" stroke-dasharray="464.95" stroke-dashoffset="464.95"/>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="dash-progress-percent" class="font-display text-4xl font-extrabold text-white">0%</span>
+                <span class="text-xs text-slate-400 font-medium mt-0.5">Bajarildi</span>
+              </div>
+            </div>
+
+            <p id="dash-progress-hint" class="text-xs text-slate-300 mb-4">
+              Barcha mashqlar bajarilganda "Keyingi hafta" tugmasi ochiladi.
+            </p>
+
+            <button id="dash-next-week-btn" onclick="advanceToNextWeek()" disabled class="w-full py-3 px-4 rounded-2xl font-bold text-sm transition-all flex items-center justify-center gap-2 bg-slate-800/80 text-slate-500 border border-white/5 cursor-not-allowed">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+              Keyingi hafta (100% kerak)
+            </button>
+          </div>
+
+          <!-- Weekly Activity Chart Card -->
+          <div class="lg:col-span-7 glass-card rounded-3xl p-6 flex flex-col justify-between">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+              <div>
+                <h3 class="font-display font-bold text-lg text-white">Haftalik Faoliyat Grafigi</h3>
+                <p class="text-xs text-slate-400">Tanlangan mashg‘ulot kunlari va bajarilish foizi (Dush — Yak)</p>
+              </div>
+              <div class="flex items-center gap-3 text-xs">
+                <span class="flex items-center gap-1.5 text-slate-300"><span class="w-2.5 h-2.5 rounded-full bg-gradient-to-t from-blue-500 to-purple-500"></span> Mashg‘ulot</span>
+                <span class="flex items-center gap-1.5 text-slate-400"><span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span> Dam olish</span>
+              </div>
+            </div>
+
+            <!-- Interactive Bar Chart -->
+            <div id="weekly-activity-chart" class="grid grid-cols-7 gap-2 sm:gap-4 items-end h-52 pt-6 px-1">
+              <!-- Populated dynamically via JS -->
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+              <span>Boshlanish vaqti: <strong class="text-white" id="chart-start-time">17:30</strong></span>
+              <span>Tajriba: <strong class="text-blue-400" id="chart-exp-level">Beginner</strong></span>
+              <span>Davomiyligi: <strong class="text-purple-400" id="chart-duration">45–90 daq</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Row: Water Tracker + Personal Goals -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Water Intake Reminder & Tracker -->
+          <div class="glass-card rounded-3xl p-6">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-lg text-white">Suv ichish nazorati</h3>
+                  <p class="text-xs text-slate-400">Kunlik maqsad: 2,500 ml (10 stakan)</p>
+                </div>
+              </div>
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" id="water-reminder-toggle" onchange="toggleWaterReminder()" class="sr-only peer">
+                <div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:bg-cyan-500 transition-all relative after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:w-4 after:h-4 after:rounded-full after:transition-all peer-checked:after:translate-x-5"></div>
+                <span class="text-xs font-medium text-slate-300">Eslatma</span>
+              </label>
+            </div>
+
+            <div class="my-5">
+              <div class="flex justify-between text-sm font-semibold mb-2">
+                <span class="text-cyan-300"><span id="water-current-ml">0</span> ml ichildi</span>
+                <span class="text-slate-400" id="water-percent-label">0%</span>
+              </div>
+              <div class="w-full h-3.5 bg-slate-800/90 rounded-full overflow-hidden p-0.5 border border-white/5">
+                <div id="water-progress-bar" class="h-full rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button onclick="updateWater(-250)" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold border border-white/10 transition-all">
+                - 250 ml
+              </button>
+              <button onclick="updateWater(250)" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white text-xs font-bold shadow-lg shadow-cyan-500/20 transition-all">
+                + 1 stakan suv ichdim (250 ml)
+              </button>
+            </div>
+          </div>
+
+          <!-- Personal Fitness Goals -->
+          <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+                  </div>
+                  <div>
+                    <h3 class="font-display font-bold text-lg text-white">Shaxsiy fitness maqsadlar</h3>
+                    <p class="text-xs text-slate-400">O‘z maqsadlaringizni qo‘shing va belgilang</p>
+                  </div>
+                </div>
+              </div>
+
+              <form onsubmit="addCustomGoal(event)" class="flex gap-2 mb-4">
+                <input type="text" id="new-goal-input" placeholder="Masalan: 15 ta toza turnik tortilish..." class="flex-1 bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500">
+                <button type="submit" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-all">
+                  Qo‘shish
+                </button>
+              </form>
+
+              <div id="goals-list" class="space-y-2 max-h-40 overflow-y-auto pr-1">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 2: SHAXSIY JADVAL VA INTERAKTIV CHECKBOX TIZIMI                  -->
+      <!-- ===================================================================== -->
+      <section id="view-schedule" class="view-section hidden space-y-6">
+        <!-- Schedule Top Control Panel -->
+        <div class="glass-card rounded-3xl p-6 space-y-6">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-5">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">Shaxsiy Mashg‘ulot Jadvali</h2>
+                <span id="sched-week-pill" class="px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-md">Hafta #1</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                Haftaning istalgan kunini tanlang — tizim barcha 7 mushak guruhini avtomatik taqsimlaydi!
+              </p>
+            </div>
+
+            <!-- Next Week Progression Action -->
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="px-4 py-2 rounded-2xl bg-slate-900/90 border border-white/10 text-right">
+                <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Haftalik holat</span>
+                <span id="sched-progress-text" class="text-sm font-extrabold text-blue-400">0% bajarildi</span>
+              </div>
+              <button id="sched-next-week-btn" onclick="advanceToNextWeek()" disabled class="py-3 px-5 rounded-2xl font-bold text-sm transition-all flex items-center gap-2 bg-slate-800 text-slate-500 border border-white/10 cursor-not-allowed">
+                <svg id="sched-lock-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                <span>Keyingi hafta</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Day Selector (Dush - Yak) -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <label class="text-xs font-bold uppercase tracking-wider text-slate-300">
+                Mashg‘ulot kunlarini tanlang (Kamida 1 kun):
+              </label>
+              <span class="text-xs text-blue-400 font-medium" id="selected-days-count-label">3 kun tanlangan</span>
+            </div>
+            <div id="day-selector-pills" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+              <!-- Populated by JS: Dush, Sesh, Chorsh, Pay, Jum, Shan, Yak -->
+            </div>
+          </div>
+
+          <!-- Customizable Profile Settings Bar -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1.5">Tajriba darajasi</label>
+              <select id="setting-experience" onchange="updateSettings()" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white font-medium focus:outline-none focus:border-blue-500">
+                <option value="Beginner">Beginner (Boshlang‘ich)</option>
+                <option value="Intermediate">Intermediate (O‘rta)</option>
+                <option value="Advanced">Advanced (Professional)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1.5">Asosiy maqsad</label>
+              <select id="setting-goal" onchange="updateSettings()" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white font-medium focus:outline-none focus:border-blue-500">
+                <option value="Strength">Strength (Kuchni oshirish)</option>
+                <option value="Hypertrophy">Hypertrophy (Mushak massasi)</option>
+                <option value="Endurance">Endurance (Chidamlilik)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1.5">Boshlanish vaqti</label>
+              <input type="time" id="setting-time" value="17:30" onchange="updateSettings()" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white font-medium focus:outline-none focus:border-blue-500">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1.5">Davomiyligi</label>
+              <select id="setting-duration" onchange="updateSettings()" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white font-medium focus:outline-none focus:border-blue-500">
+                <option value="45–90 daqiqa">45–90 daqiqa</option>
+                <option value="45–60 daqiqa">45–60 daqiqa</option>
+                <option value="60–90 daqiqa">60–90 daqiqa</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Workout Day Cards Container -->
+        <div id="schedule-days-container" class="space-y-6">
+          <!-- Dynamically rendered workout days + exercises with checkboxes + rest days -->
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 3: MASHQLAR KATALOGI (EXERCISE LIBRARY)                          -->
+      <!-- ===================================================================== -->
+      <section id="view-catalog" class="view-section hidden space-y-6">
+        <div class="glass-card rounded-3xl p-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <div>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">Mashqlar Katalogi</h2>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                Barcha 7 mushak guruhi uchun texnika, setlar va jonli animatsion ko‘rsatmalar
+              </p>
+            </div>
+            <div class="relative w-full md:w-72">
+              <input type="text" id="catalog-search" oninput="renderCatalog()" placeholder="Mashq nomini qidiring..." class="w-full bg-slate-900/90 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+          </div>
+
+          <!-- Muscle Filter Chips -->
+          <div id="muscle-filter-chips" class="flex flex-wrap gap-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Catalog Cards Grid -->
+        <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 4: HAFTALIK KALENDAR VA MASHQLAR TARIXI                          -->
+      <!-- ===================================================================== -->
+      <section id="view-calendar" class="view-section hidden space-y-6">
+        <!-- 7-Day Visual Calendar -->
+        <div class="glass-card rounded-3xl p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+            <div>
+              <h2 class="font-display text-2xl font-extrabold text-white">Haftalik Kalendar</h2>
+              <p class="text-xs text-slate-400">Mashg‘ulot va dam olish kunlarining haftalik xaritasi</p>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-blue-500/15 text-blue-300 border border-blue-500/25" id="calendar-week-title">Hafta #1 Rejasi</span>
+          </div>
+
+          <div id="calendar-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Completed Weeks History -->
+        <div class="glass-card rounded-3xl p-6">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <h3 class="font-display text-xl font-bold text-white">Yakunlangan Haftalar Tarixi</h3>
+              <p class="text-xs text-slate-400">100% bajarilgan va yakunlangan mashg‘ulot haftalari arxivi</p>
+            </div>
+          </div>
+
+          <div id="history-list" class="space-y-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- MOBILE BOTTOM NAVIGATION BAR -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 glass-card border-t border-white/10 px-2 py-2 flex items-center justify-around">
+    <button onclick="switchTab('dashboard')" data-nav="dashboard" class="nav-btn-mobile flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl text-blue-400">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+      <span class="text-[10px] font-bold">Bosh sahifa</span>
+    </button>
+    <button onclick="switchTab('schedule')" data-nav="schedule" class="nav-btn-mobile flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl text-slate-400">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+      <span class="text-[10px] font-bold">Jadval</span>
+    </button>
+    <button onclick="switchTab('catalog')" data-nav="catalog" class="nav-btn-mobile flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl text-slate-400">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+      <span class="text-[10px] font-bold">Katalog</span>
+    </button>
+    <button onclick="switchTab('calendar')" data-nav="calendar" class="nav-btn-mobile flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl text-slate-400">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+      <span class="text-[10px] font-bold">Kalendar</span>
+    </button>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: EXERCISE DETAIL & INTERACTIVE REST TIMER                     -->
+  <!-- ===================================================================== -->
+  <div id="exercise-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="glass-card border border-white/15 rounded-3xl max-w-lg w-full p-6 sm:p-7 relative shadow-2xl max-h-[90vh] overflow-y-auto">
+      <button onclick="closeExerciseModal()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 flex items-center justify-center transition-all">
+        ✕
+      </button>
+
+      <div id="modal-muscle-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30 mb-2">
+        Chest — Ko‘krak
+      </div>
+      <h3 id="modal-ex-name" class="font-display text-2xl font-extrabold text-white pr-8">Mashq nomi</h3>
+
+      <!-- Animated SVG Demo Viewport -->
+      <div id="modal-ex-animation" class="my-5 h-44 rounded-2xl bg-slate-950/90 border border-white/10 flex items-center justify-center overflow-hidden">
+        <!-- SVG inserted dynamically -->
+      </div>
+
+      <!-- Metrics Row -->
+      <div class="grid grid-cols-3 gap-3 mb-5">
+        <div class="p-3 rounded-2xl bg-slate-900/80 border border-white/5 text-center">
+          <span class="block text-[11px] text-slate-400">Set va takror</span>
+          <strong id="modal-ex-sets" class="text-sm font-extrabold text-white mt-0.5 block">4 × 8-10</strong>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-900/80 border border-white/5 text-center">
+          <span class="block text-[11px] text-slate-400">Dam olish</span>
+          <strong id="modal-ex-rest" class="text-sm font-extrabold text-purple-400 mt-0.5 block">90 soniya</strong>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-900/80 border border-white/5 text-center">
+          <span class="block text-[11px] text-slate-400">Daraja</span>
+          <strong id="modal-ex-level" class="text-sm font-extrabold text-cyan-400 mt-0.5 block">Beginner</strong>
+        </div>
+      </div>
+
+      <!-- Technique Explanation -->
+      <div class="mb-5">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Bajarish texnikasi:</h4>
+        <p id="modal-ex-desc" class="text-sm text-slate-300 leading-relaxed bg-slate-900/60 p-4 rounded-2xl border border-white/5">
+          Texnika tushuntirishi...
+        </p>
+      </div>
+
+      <!-- Interactive Rest Countdown Timer -->
+      <div class="p-4 rounded-2xl bg-gradient-to-r from-blue-950/80 to-purple-950/70 border border-blue-500/25 flex items-center justify-between gap-4">
+        <div>
+          <span class="block text-[11px] font-semibold text-blue-300 uppercase">Setlar orasidagi taymer</span>
+          <span id="rest-timer-display" class="font-display text-2xl font-extrabold text-white">01:30</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="rest-timer-start-btn" onclick="toggleRestTimer()" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-all">
+            Boshlash
+          </button>
+          <button onclick="resetRestTimer()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition-all">
+            Qayta
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: 100% WEEK COMPLETION CELEBRATION                             -->
+  <!-- ===================================================================== -->
+  <div id="celebration-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-card border border-emerald-500/40 rounded-3xl max-w-md w-full p-7 text-center relative shadow-2xl">
+      <div class="w-20 h-20 mx-auto mb-4 rounded-3xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/40 animate-bounce">
+        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-2">
+        100% NATIJA!
+      </span>
+      <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-2">
+        Tabriklaymiz, Akosh! 🎉
+      </h3>
+      <p id="celebration-text" class="text-sm text-slate-300 mb-6">
+        Siz ushbu haftadagi barcha mashqlarni muvaffaqiyatli yakunladingiz! Endi yangi mashqlar bilan keyingi haftaga o‘tishingiz mumkin.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button onclick="closeCelebrationModal()" class="flex-1 py-3 px-4 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-bold transition-all">
+          Hozircha qolish
+        </button>
+        <button onclick="closeCelebrationModal(); advanceToNextWeek();" class="flex-1 py-3 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-blue-600 hover:from-emerald-400 hover:to-blue-500 text-white text-sm font-bold shadow-lg shadow-emerald-500/30 transition-all">
+          Keyingi hafta →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: RESET PLAN CONFIRMATION                                      -->
+  <!-- ===================================================================== -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-card border border-rose-500/30 rounded-3xl max-w-md w-full p-6 text-center">
+      <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+      </div>
+      <h3 class="font-display text-xl font-extrabold text-white mb-2">Rejani qayta boshlaysizmi?</h3>
+      <p class="text-xs sm:text-sm text-slate-400 mb-6">
+        Barcha belgilangan mashqlar tozalanadi va 1-haftadan boshlab yangi reja tuziladi.
+      </p>
+      <div class="flex gap-3">
+        <button onclick="closeResetModal()" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-bold">
+          Bekor qilish
+        </button>
+        <button onclick="confirmResetPlan()" class="flex-1 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold shadow-lg shadow-rose-600/25">
+          Ha, qayta boshlash
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION ENGINE                                         -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. DAYS OF THE WEEK CONFIGURATION (UZBEK)
+    const DAYS_CONFIG = [
+      { id: 'dush', short: 'Dush', full: 'Dushanba', index: 1 },
+      { id: 'sesh', short: 'Sesh', full: 'Seshanba', index: 2 },
+      { id: 'chorsh', short: 'Chorsh', full: 'Chorshanba', index: 3 },
+      { id: 'pay', short: 'Pay', full: 'Payshanba', index: 4 },
+      { id: 'jum', short: 'Jum', full: 'Juma', index: 5 },
+      { id: 'shan', short: 'Shan', full: 'Shanba', index: 6 },
+      { id: 'yak', short: 'Yak', full: 'Yakshanba', index: 0 }
+    ];
+
+    // 2. MUSCLE GROUPS (ALL 7 REQUIRED)
+    const MUSCLE_GROUPS = [
+      { id: 'Chest', label: 'Chest — Ko‘krak', short: 'Chest', color: 'blue' },
+      { id: 'Back', label: 'Back — Orqa', short: 'Back', color: 'purple' },
+      { id: 'Shoulders', label: 'Shoulders — Yelka', short: 'Shoulders', color: 'cyan' },
+      { id: 'Biceps', label: 'Biceps — Qo‘l (Old)', short: 'Biceps', color: 'emerald' },
+      { id: 'Triceps', label: 'Triceps — Qo‘l (Orqa)', short: 'Triceps', color: 'indigo' },
+      { id: 'Legs', label: 'Legs — Oyoq', short: 'Legs', color: 'amber' },
+      { id: 'Abs', label: 'Abs — Qorin', short: 'Abs', color: 'rose' }
+    ];
+
+    // 3. COMPREHENSIVE EXERCISE DATABASE (28+ DISTINCT EXERCISES FOR WEEKLY ROTATION)
+    const EXERCISES_DB = [
+      // CHEST (4 variations)
+      {
+        id: 'chest_1',
+        muscle: 'Chest',
+        name: 'Shtangani yotib ko‘tarish (Barbell Bench Press)',
+        sets: '4 set × 6–8 takror',
+        restSec: 90,
+        animType: 'press',
+        desc: 'Skameykada tekis yoting, kuraklarni bir-biriga yaqinlashtiring. Shtangani ko‘krak o‘rtasiga sekin tushiring va kuchli nafas chiqarish bilan yuqoriga itaring.'
+      },
+      {
+        id: 'chest_2',
+        muscle: 'Chest',
+        name: 'Qiya skameykada gantel ko‘tarish (Incline Dumbbell Press)',
+        sets: '4 set × 8–10 takror',
+        restSec: 90,
+        animType: 'press',
+        desc: 'Skameykani 30–45 daraja burchakka qo‘ying. Gantellarni ko‘krakning yuqori qismidan yuqoriga itaring, tirsaklarni to‘liq qulflamang.'
+      },
+      {
+        id: 'chest_3',
+        muscle: 'Chest',
+        name: 'Poldan keng qo‘l bilan otjimaniya (Wide Push-Ups)',
+        sets: '4 set × 10–15 takror',
+        restSec: 75,
+        animType: 'press',
+        desc: 'Qo‘llarni yelka kengligidan biroz kengroq qo‘ying, tanani to‘g‘ri chiziqda ushlang. Ko‘krak polga yaqinlashguncha tushing va kuch bilan ko‘tariling.'
+      },
+      {
+        id: 'chest_4',
+        muscle: 'Chest',
+        name: 'Gantellarni yon tomonga ochish (Dumbbell Chest Fly)',
+        sets: '3 set × 10–12 takror',
+        restSec: 75,
+        animType: 'press',
+        desc: 'Tirsaklarni biroz bukkan holda gantellarni yon tomonga sekin yoying va ko‘krak mushaklari hisobiga markazga birlashtiring.'
+      },
+
+      // BACK (4 variations)
+      {
+        id: 'back_1',
+        muscle: 'Back',
+        name: 'Yuqori blokni ko‘krakka tortish (Lat Pulldown)',
+        sets: '4 set × 8–10 takror',
+        restSec: 90,
+        animType: 'pull',
+        desc: 'Tutqichni yelka kengligidan kengroq ushlang. Orqani tekis tutgan holda tutqichni yuqori ko‘krak qismiga torting va kuraklarni siqing.'
+      },
+      {
+        id: 'back_2',
+        muscle: 'Back',
+        name: 'Bir qo‘l bilan gantel tortish (One-Arm Dumbbell Row)',
+        sets: '4 set × 8–10 takror',
+        restSec: 75,
+        animType: 'pull',
+        desc: 'Bir tizza va qo‘l bilan skameykaga tayaning. Orqani tekis ushlab, gantelni bel qismiga qarab torting.'
+      },
+      {
+        id: 'back_3',
+        muscle: 'Back',
+        name: 'O‘tirgan holda gorizontal blok tortish (Seated Cable Row)',
+        sets: '4 set × 8–10 takror',
+        restSec: 90,
+        animType: 'pull',
+        desc: 'Oyoqlarni tayanchga qo‘ying, belni bukmang. Tutqichni qorinning pastki qismiga torting va kuraklarni 1 soniya ushlab turing.'
+      },
+      {
+        id: 'back_4',
+        muscle: 'Back',
+        name: 'Shtangani egilib tortish (Bent-Over Barbell Row)',
+        sets: '4 set × 6–8 takror',
+        restSec: 90,
+        animType: 'pull',
+        desc: 'Tanani 45 daraja oldinga eging, bel tabiiy holatda tekis bo‘lsin. Shtangani qorin qismiga tortib, orqa mushaklarini maksimal ishga soling.'
+      },
+
+      // SHOULDERS (4 variations)
+      {
+        id: 'sh_1',
+        muscle: 'Shoulders',
+        name: 'O‘tirgan holda gantellarni yuqoriga ko‘tarish (Shoulder Press)',
+        sets: '4 set × 8–10 takror',
+        restSec: 90,
+        animType: 'press',
+        desc: 'Suyanchiqli o‘rindiqda o‘tiring. Gantellarni quloq balandligidan yuqoriga tekis itaring va nazorat ostida tushiring.'
+      },
+      {
+        id: 'sh_2',
+        muscle: 'Shoulders',
+        name: 'Gantellarni yon tomonga ko‘tarish (Dumbbell Lateral Raise)',
+        sets: '3 set × 12–15 takror',
+        restSec: 60,
+        animType: 'curl',
+        desc: 'Gantellarni tananing yonidan yelka balandligigacha ko‘taring. Tirsaklar bilakdan biroz yuqoriroqda bo‘lsin.'
+      },
+      {
+        id: 'sh_3',
+        muscle: 'Shoulders',
+        name: 'Arnold Press (Aylanma yelka jimi)',
+        sets: '4 set × 8–10 takror',
+        restSec: 90,
+        animType: 'press',
+        desc: 'Gantellarni kaftlar o‘zingizga qaragan holda boshlang va yuqoriga ko‘tarish davomida kaftlarni oldinga buring.'
+      },
+      {
+        id: 'sh_4',
+        muscle: 'Shoulders',
+        name: 'Arqonli blokni yuzga tortish (Face Pulls)',
+        sets: '3 set × 12–15 takror',
+        restSec: 60,
+        animType: 'pull',
+        desc: 'Yuqori blokdagi arqonni peshona va quloqlar tomon torting. Bu orqa delta va yelka bo‘g‘imlarini mustahkamlaydi.'
+      },
+
+      // BICEPS (4 variations)
+      {
+        id: 'bi_1',
+        muscle: 'Biceps',
+        name: 'Tik turib gantel bukish (Standing Dumbbell Curl)',
+        sets: '3 set × 10–12 takror',
+        restSec: 60,
+        animType: 'curl',
+        desc: 'Tirsaklarni tanaga mahkam bosib turing. Gantellarni navbatma-navbat yelka tomon buking va sekin tushiring.'
+      },
+      {
+        id: 'bi_2',
+        muscle: 'Biceps',
+        name: 'Hammer Curl (Bolg‘a uslubida bukish)',
+        sets: '3 set × 10–12 takror',
+        restSec: 60,
+        animType: 'curl',
+        desc: 'Kaftlarni bir-biriga qaratgan holda gantellarni ko‘taring. Biceps va bilak mushaklariga kuch beradi.'
+      },
+      {
+        id: 'bi_3',
+        muscle: 'Biceps',
+        name: 'EZ-shtanga bilan biceps bukish (EZ-Bar Curl)',
+        sets: '3 set × 8–10 takror',
+        restSec: 75,
+        animType: 'curl',
+        desc: 'EZ-shtangani qulay tutqichdan ushlang, belni tebratmasdan faqat tirsak bo‘g‘imida harakat qiling.'
+      },
+      {
+        id: 'bi_4',
+        muscle: 'Biceps',
+        name: 'Skameykaga suyanib biceps bukish (Concentration Curl)',
+        sets: '3 set × 10–12 takror',
+        restSec: 60,
+        animType: 'curl',
+        desc: 'O‘tirgan holda tirsakni sonning ichki qismiga tirang va gantelni to‘liq amplitudada buking.'
+      },
+
+      // TRICEPS (4 variations)
+      {
+        id: 'tri_1',
+        muscle: 'Triceps',
+        name: 'Yuqori blokni pastga bosish (Tricep Rope Pushdown)',
+        sets: '3 set × 10–12 takror',
+        restSec: 60,
+        animType: 'curl',
+        desc: 'Tirsaklarni tanaga mahkam ushlab, arqonni pastga to‘liq yozing va pastki nuqtada tricepsni siqing.'
+      },
+      {
+        id: 'tri_2',
+        muscle: 'Triceps',
+        name: 'Skameykadan orqa otjimaniya (Bench Dips)',
+        sets: '3 set × 10–15 takror',
+        restSec: 60,
+        animType: 'press',
+        desc: 'Qo‘llarni skameyka chetiga qo‘ying, tirsaklarni orqaga bukkan holda tushing va kuch bilan yuqoriga ko‘tariling.'
+      },
+      {
+        id: 'tri_3',
+        muscle: 'Triceps',
+        name: 'Bosh ortidan gantel ko‘tarish (Overhead Tricep Extension)',
+        sets: '3 set × 10–12 takror',
+        restSec: 75,
+        animType: 'press',
+        desc: 'Ikki qo‘l bilan bitta gantelni bosh ortiga tushiring va tirsaklarni qimirlatmasdan yuqoriga to‘g‘rilang.'
+      },
+      {
+        id: 'tri_4',
+        muscle: 'Triceps',
+        name: 'Tor tutqichli shtanga jimi (Close-Grip Bench Press)',
+        sets: '3 set × 8–10 takror',
+        restSec: 90,
+        animType: 'press',
+        desc: 'Shtangani yelka kengligida ushlang, tirsaklarni tanaga yaqin tutgan holda ko‘krak pastiga tushirib itaring.'
+      },
+
+      // LEGS (4 variations)
+      {
+        id: 'leg_1',
+        muscle: 'Legs',
+        name: 'Goblet Squat (Gantel bilan o‘tirib-turish)',
+        sets: '4 set × 8–10 takror',
+        restSec: 90,
+        animType: 'squat',
+        desc: 'Gantelni ko‘krak oldida ushlang, oyoqlarni yelka kengligida qo‘ying. Orqani tekis tutib sonlar polga parallel bo‘lguncha o‘tiring.'
+      },
+      {
+        id: 'leg_2',
+        muscle: 'Legs',
+        name: 'Oyoq pressi trenajyori (Leg Press)',
+        sets: '4 set × 8–10 takror',
+        restSec: 90,
+        animType: 'squat',
+        desc: 'Belni o‘rindiqqa mahkam bosing, platformani tizzalarni to‘liq qulflamasdan yuqoriga itaring.'
+      },
+      {
+        id: 'leg_3',
+        muscle: 'Legs',
+        name: 'Gantellar bilan oldinga qadam tashlash (Dumbbell Lunges)',
+        sets: '3 set × 10 qadam (har oyoq)',
+        restSec: 75,
+        animType: 'squat',
+        desc: 'Katta qadam oldinga tashlang, orqa tizza polga yaqinlashguncha tushing va oldingi tovon kuchi bilan qayting.'
+      },
+      {
+        id: 'leg_4',
+        muscle: 'Legs',
+        name: 'Ruminiya tortishi (Romanian Deadlift)',
+        sets: '4 set × 8–10 takror',
+        restSec: 90,
+        animType: 'squat',
+        desc: 'Tizzalarni biroz bukkan holda dumbani orqaga tortib gantellarni boldir bo‘ylab tushiring. Son orqasi cho‘zilishini his qiling.'
+      },
+
+      // ABS (4 variations)
+      {
+        id: 'abs_1',
+        muscle: 'Abs',
+        name: 'Planka (Core Plank Hold)',
+        sets: '3 set × 45–60 soniya',
+        restSec: 45,
+        animType: 'plank',
+        desc: 'Tirsaklarga tayaning, boshdan tovongacha tanani tekis chiziqda ushlang. Qorin va dumba mushaklarini tarang tuting.'
+      },
+      {
+        id: 'abs_2',
+        muscle: 'Abs',
+        name: 'Qorin mushaklari uchun ko‘tarilish (Crunches)',
+        sets: '3 set × 15–20 takror',
+        restSec: 45,
+        animType: 'plank',
+        desc: 'Belni polga bosgan holda yelkalarni yuqoriga ko‘taring va nafas chiqarib qorin pressini qisqartiring.'
+      },
+      {
+        id: 'abs_3',
+        muscle: 'Abs',
+        name: 'Yotgan holda oyoqlarni ko‘tarish (Lying Leg Raises)',
+        sets: '3 set × 12–15 takror',
+        restSec: 45,
+        animType: 'plank',
+        desc: 'To‘g‘ri oyoqlarni 90 darajagacha ko‘taring va polga tekkizmasdan sekin pastga tushiring.'
+      },
+      {
+        id: 'abs_4',
+        muscle: 'Abs',
+        name: 'Velosiped pressi (Bicycle Crunches)',
+        sets: '3 set × 20 takror',
+        restSec: 45,
+        animType: 'plank',
+        desc: 'Qarama-qarshi tirsakni tizzaga yaqinlashtirib, qorinning yon va markaziy mushaklarini navbatma-navbat ishlatib bajaring.'
+      }
+    ];
+
+    // 4. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+    const STORAGE_KEY = 'akosh_fit_state_v1';
+
+    const DEFAULT_STATE = {
+      weekNumber: 1,
+      selectedDays: ['dush', 'chorsh', 'jum'], // Default: Dushanba, Chorshanba, Juma
+      settings: {
+        experience: 'Beginner',
+        goal: 'Strength',
+        startTime: '17:30',
+        duration: '45–90 daqiqa'
+      },
+      completedExercises: {}, // Key: "week1_dush_chest_1": true
+      waterMl: 1000,
+      waterReminder: true,
+      customGoals: [
+        { id: 1, text: 'Haftalik barcha mashqlarni 100% bajarish', done: false },
+        { id: 2, text: 'Shtanga bilan Bench Press vaznini +5 kg oshirish', done: false },
+        { id: 3, text: 'Har kuni kamida 2.5 litr suv ichish', done: false }
+      ],
+      history: [],
+      celebratedWeeks: {}
+    };
+
+    let appState = loadState();
+    let activeCatalogFilter = 'All';
+    let restTimerInterval = null;
+    let restTimerRemaining = 90;
+    let restTimerInitial = 90;
+    let isTimerRunning = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...parsed,
+          settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) }
+        };
+      } catch (err) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.warn('Saqlashda xatolik:', err);
+      }
+    }
+
+    // 5. INTELLIGENT WEEKLY SCHEDULE GENERATOR (BALANCED ACROSS ALL 7 MUSCLE GROUPS)
+    function generateWeeklyPlan() {
+      const selected = DAYS_CONFIG.filter(d => appState.selectedDays.includes(d.id));
+      const activeDays = selected.length > 0 ? selected : [DAYS_CONFIG[0]];
+      const weekOffset = appState.weekNumber - 1;
+
+      // Pick 1 exercise per muscle group rotated by weekNumber so each week has fresh exercises
+      const weeklyExercisesByMuscle = {};
+      MUSCLE_GROUPS.forEach((m, mIdx) => {
+        const pool = EXERCISES_DB.filter(ex => ex.muscle === m.id);
+        const pickedIndex = (weekOffset + mIdx) % pool.length;
+        weeklyExercisesByMuscle[m.id] = pool[pickedIndex];
+      });
+
+      // Distribute all 7 muscle groups evenly across the user's selected workout days
+      const dayAssignments = {};
+      activeDays.forEach(d => {
+        dayAssignments[d.id] = [];
+      });
+
+      const musclesOrder = ['Chest', 'Back', 'Legs', 'Shoulders', 'Biceps', 'Triceps', 'Abs'];
+      musclesOrder.forEach((muscleId, idx) => {
+        const targetDay = activeDays[idx % activeDays.length];
+        dayAssignments[targetDay.id].push(weeklyExercisesByMuscle[muscleId]);
+      });
+
+      // If user selected 4+ days, add a second complementary exercise per day so every session feels complete
+      if (activeDays.length >= 4) {
+        activeDays.forEach((day, dIdx) => {
+          if (dayAssignments[day.id].length < 2) {
+            const extraMuscle = musclesOrder[(dIdx + weekOffset + 2) % musclesOrder.length];
+            const pool = EXERCISES_DB.filter(ex => ex.muscle === extraMuscle);
+            const extraEx = pool[(weekOffset + 1) % pool.length];
+            if (!dayAssignments[day.id].some(e => e.id === extraEx.id)) {
+              dayAssignments[day.id].push(extraEx);
+            }
+          }
+        });
+      }
+
+      return dayAssignments;
+    }
+
+    // Adjust sets/reps label dynamically based on Experience & Goal
+    function getAdaptedPrescription(exercise) {
+      const { experience, goal } = appState.settings;
+      if (exercise.muscle === 'Abs' && exercise.id === 'abs_1') {
+        if (experience === 'Beginner') return '3 set × 45 soniya';
+        if (experience === 'Intermediate') return '4 set × 60 soniya';
+        return '4 set × 90 soniya';
+      }
+
+      let sets = experience === 'Beginner' ? 3 : (experience === 'Intermediate' ? 4 : 5);
+      let reps = '6–8 takror';
+      if (goal === 'Hypertrophy') reps = '10–12 takror';
+      if (goal === 'Endurance') reps = '15–18 takror';
+
+      return `${sets} set × ${reps}`;
+    }
+
+    function getAdaptedRest(exercise) {
+      const { goal } = appState.settings;
+      if (goal === 'Strength') return exercise.restSec;
+      if (goal === 'Hypertrophy') return Math.max(45, exercise.restSec - 15);
+      return 45;
+    }
+
+    // 6. PROGRESS CALCULATION
+    function calculateWeekStats() {
+      const plan = generateWeeklyPlan();
+      let total = 0;
+      let completed = 0;
+      const perDayStats = {};
+
+      DAYS_CONFIG.forEach(day => {
+        const exList = plan[day.id] || [];
+        let dayCompleted = 0;
+        exList.forEach(ex => {
+          total++;
+          const checkKey = `w${appState.weekNumber}_${day.id}_${ex.id}`;
+          if (appState.completedExercises[checkKey]) {
+            completed++;
+            dayCompleted++;
+          }
+        });
+        perDayStats[day.id] = {
+          isWorkoutDay: exList.length > 0,
+          total: exList.length,
+          completed: dayCompleted,
+          percent: exList.length > 0 ? Math.round((dayCompleted / exList.length) * 100) : 0
+        };
+      });
+
+      const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+      return { total, completed, percent, perDayStats, plan };
+    }
+
+    // 7. SVG BIOMECHANICAL MOTION ILLUSTRATIONS
+    function getExerciseSVG(type) {
+      if (type === 'press') {
+        return `
+          <svg viewBox="0 0 220 120" class="w-48 h-28">
+            <!-- Bench -->
+            <rect x="45" y="88" width="130" height="8" rx="4" fill="#334155"/>
+            <rect x="65" y="96" width="8" height="18" rx="2" fill="#1E293B"/>
+            <rect x="147" y="96" width="8" height="18" rx="2" fill="#1E293B"/>
+            <!-- Athlete Torso -->
+            <rect x="62" y="74" width="88" height="12" rx="6" fill="#3B82F6"/>
+            <circle cx="162" cy="78" r="10" fill="#60A5FA"/>
+            <!-- Animated Barbell & Arms -->
+            <g class="anim-press">
+              <line x1="95" y1="74" x2="95" y2="44" stroke="#93C5FD" stroke-width="5" stroke-linecap="round"/>
+              <line x1="125" y1="74" x2="125" y2="44" stroke="#93C5FD" stroke-width="5" stroke-linecap="round"/>
+              <rect x="52" y="40" width="116" height="5" rx="2.5" fill="#E2E8F0"/>
+              <rect x="58" y="28" width="8" height="28" rx="3" fill="#8B5CF6"/>
+              <rect x="154" y="28" width="8" height="28" rx="3" fill="#8B5CF6"/>
+            </g>
+          </svg>`;
+      }
+      if (type === 'squat') {
+        return `
+          <svg viewBox="0 0 220 120" class="w-48 h-28">
+            <line x1="40" y1="108" x2="180" y2="108" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+            <g class="anim-squat">
+              <circle cx="110" cy="24" r="10" fill="#60A5FA"/>
+              <rect x="102" y="36" width="16" height="32" rx="8" fill="#3B82F6"/>
+              <rect x="74" y="38" width="72" height="4" rx="2" fill="#E2E8F0"/>
+              <rect x="76" y="30" width="6" height="20" rx="2" fill="#8B5CF6"/>
+              <rect x="138" y="30" width="6" height="20" rx="2" fill="#8B5CF6"/>
+              <path d="M104 68 L92 88 L98 106" stroke="#06B6D4" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M116 68 L128 88 L122 106" stroke="#06B6D4" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>`;
+      }
+      if (type === 'curl') {
+        return `
+          <svg viewBox="0 0 220 120" class="w-48 h-28">
+            <circle cx="95" cy="24" r="10" fill="#60A5FA"/>
+            <rect x="86" y="36" width="18" height="44" rx="8" fill="#3B82F6"/>
+            <!-- Upper Arm -->
+            <line x1="95" y1="42" x2="95" y2="68" stroke="#93C5FD" stroke-width="6" stroke-linecap="round"/>
+            <!-- Forearm & Dumbbell -->
+            <g style="transform-origin: 95px 68px;" class="anim-curl">
+              <line x1="95" y1="68" x2="128" y2="68" stroke="#22D3EE" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="132" cy="68" r="8" fill="#8B5CF6"/>
+            </g>
+          </svg>`;
+      }
+      if (type === 'pull') {
+        return `
+          <svg viewBox="0 0 220 120" class="w-48 h-28">
+            <line x1="50" y1="14" x2="170" y2="14" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="110" cy="62" r="10" fill="#60A5FA"/>
+            <rect x="100" y="74" width="20" height="34" rx="8" fill="#3B82F6"/>
+            <g class="anim-press">
+              <line x1="82" y1="36" x2="138" y2="36" stroke="#E2E8F0" stroke-width="5" stroke-linecap="round"/>
+              <line x1="110" y1="14" x2="110" y2="36" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="4 3"/>
+              <path d="M84 36 L102 76" stroke="#22D3EE" stroke-width="5" stroke-linecap="round"/>
+              <path d="M136 36 L118 76" stroke="#22D3EE" stroke-width="5" stroke-linecap="round"/>
+            </g>
+          </svg>`;
+      }
+      // Plank / Abs
+      return `
+        <svg viewBox="0 0 220 120" class="w-48 h-28">
+          <line x1="30" y1="96" x2="190" y2="96" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+          <g class="anim-muscle">
+            <circle cx="164" cy="66" r="9" fill="#60A5FA"/>
+            <line x1="52" y1="88" x2="152" y2="72" stroke="#3B82F6" stroke-width="10" stroke-linecap="round"/>
+            <path d="M148 74 L148 93 L164 93" stroke="#22D3EE" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="92" y="73" width="26" height="8" rx="4" fill="#10B981"/>
+          </g>
+        </svg>`;
+    }
+
+    // 8. RENDER ALL UI VIEWS
+    function renderAll() {
+      updateDateTimeUZ();
+      renderDashboard();
+      renderScheduleView();
+      renderCatalog();
+      renderCalendarAndHistory();
+      updateSidebarAndBadges();
+    }
+
+    function updateDateTimeUZ() {
+      const now = new Date();
+      const uzMonths = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentyabr', 'Oktyabr', 'Noyabr', 'Dekabr'];
+      const uzDays = ['Yakshanba', 'Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba'];
+      const formatted = `${uzDays[now.getDay()]}, ${now.getDate()}-${uzMonths[now.getMonth()]} ${now.getFullYear()} • ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const el = document.getElementById('live-date-uz');
+      if (el) el.textContent = formatted;
+    }
+
+    function updateSidebarAndBadges() {
+      document.getElementById('sidebar-week-badge').textContent = `Hafta ${appState.weekNumber}`;
+      document.getElementById('mobile-week-badge').textContent = `Hafta ${appState.weekNumber}`;
+      document.getElementById('sidebar-level-tag').textContent = `${appState.settings.experience} • ${appState.settings.goal}`;
+      document.getElementById('sidebar-time-tag').textContent = appState.settings.startTime;
+    }
+
+    // RENDER DASHBOARD
+    function renderDashboard() {
+      const stats = calculateWeekStats();
+
+      // KPIs
+      document.getElementById('dash-week-num').textContent = `${appState.weekNumber}-Hafta`;
+      document.getElementById('dash-goal-label').textContent = appState.settings.goal;
+      const selectedShortNames = DAYS_CONFIG.filter(d => appState.selectedDays.includes(d.id)).map(d => d.short).join(', ');
+      document.getElementById('dash-days-summary').textContent = `${appState.selectedDays.length} kun/hafta (${selectedShortNames})`;
+      document.getElementById('dash-completed-count').textContent = `${stats.completed} / ${stats.total}`;
+      document.getElementById('dash-kcal-count').textContent = (stats.completed * 145).toLocaleString('uz-UZ');
+      document.getElementById('dash-history-count').textContent = appState.history.length;
+
+      // Next Workout Calculation
+      const now = new Date();
+      const todayJsDay = now.getDay(); // 0=Sun..6=Sat
+      const orderedJsDays = [1, 2, 3, 4, 5, 6, 0];
+      const currentPos = orderedJsDays.indexOf(todayJsDay);
+      let nextWorkoutObj = DAYS_CONFIG[0];
+
+      for (let offset = 0; offset < 7; offset++) {
+        const checkJsDay = orderedJsDays[(currentPos + offset) % 7];
+        const dayMeta = DAYS_CONFIG.find(d => d.index === checkJsDay);
+        if (dayMeta && appState.selectedDays.includes(dayMeta.id)) {
+          nextWorkoutObj = dayMeta;
+          break;
+        }
+      }
+      document.getElementById('next-workout-day').textContent = `${nextWorkoutObj.full}, ${appState.settings.startTime}`;
+      document.getElementById('next-workout-countdown').textContent = `Davomiyligi: ${appState.settings.duration} • ${appState.settings.experience}`;
+
+      // Circular Progress Ring
+      const circumference = 2 * Math.PI * 74; // ~464.95
+      const offset = circumference - (stats.percent / 100) * circumference;
+      document.getElementById('dash-progress-ring').style.strokeDashoffset = offset;
+      document.getElementById('dash-progress-percent').textContent = `${stats.percent}%`;
+
+      const statusPill = document.getElementById('progress-status-pill');
+      const dashNextBtn = document.getElementById('dash-next-week-btn');
+      if (stats.percent === 100) {
+        statusPill.textContent = '100% Yakunlandi!';
+        statusPill.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+        dashNextBtn.disabled = false;
+        dashNextBtn.className = 'w-full py-3 px-4 rounded-2xl font-bold text-sm transition-all flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-500 to-blue-600 hover:from-emerald-400 hover:to-blue-500 text-white shadow-lg shadow-emerald-500/25 cursor-pointer';
+        dashNextBtn.innerHTML = `<span>Keyingi haftaga o‘tish (Hafta #${appState.weekNumber + 1}) →</span>`;
+      } else {
+        statusPill.textContent = 'Jarayonda';
+        statusPill.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/25';
+        dashNextBtn.disabled = true;
+        dashNextBtn.className = 'w-full py-3 px-4 rounded-2xl font-bold text-sm transition-all flex items-center justify-center gap-2 bg-slate-800/80 text-slate-500 border border-white/5 cursor-not-allowed';
+        dashNextBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg> Keyingi hafta (100% kerak)`;
+      }
+
+      // Weekly Activity Chart
+      const chartContainer = document.getElementById('weekly-activity-chart');
+      chartContainer.innerHTML = DAYS_CONFIG.map(day => {
+        const dStat = stats.perDayStats[day.id];
+        const barHeight = dStat.isWorkoutDay ? Math.max(24, dStat.percent) : 14;
+        const barColor = !dStat.isWorkoutDay
+          ? 'bg-slate-800/80 border border-white/5'
+          : dStat.percent === 100
+            ? 'bg-gradient-to-t from-emerald-600 to-cyan-400 shadow-lg shadow-emerald-500/20'
+            : 'bg-gradient-to-t from-blue-600 to-purple-500 shadow-lg shadow-blue-500/20';
+
+        return `
+          <div class="flex flex-col items-center h-full justify-end group">
+            <span class="text-[11px] font-bold mb-1.5 ${dStat.isWorkoutDay ? 'text-white' : 'text-slate-500'}">
+              ${dStat.isWorkoutDay ? dStat.percent + '%' : 'Dam'}
+            </span>
+            <div class="w-full max-w-[38px] h-36 bg-slate-900/70 rounded-xl p-1 flex items-end border border-white/5">
+              <div class="w-full rounded-lg transition-all duration-500 ${barColor}" style="height: ${barHeight}%"></div>
+            </div>
+            <span class="mt-2 text-xs font-bold ${dStat.isWorkoutDay ? 'text-blue-300' : 'text-slate-500'}">${day.short}</span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('chart-start-time').textContent = appState.settings.startTime;
+      document.getElementById('chart-exp-level').textContent = appState.settings.experience;
+      document.getElementById('chart-duration').textContent = appState.settings.duration;
+
+      // Water Tracker
+      const waterPct = Math.min(100, Math.round((appState.waterMl / 2500) * 100));
+      document.getElementById('water-current-ml').textContent = appState.waterMl.toLocaleString('uz-UZ');
+      document.getElementById('water-percent-label').textContent = `${waterPct}%`;
+      document.getElementById('water-progress-bar').style.width = `${waterPct}%`;
+      document.getElementById('water-reminder-toggle').checked = appState.waterReminder;
+
+      // Personal Goals
+      renderGoalsList();
+    }
+
+    // RENDER PERSONAL SCHEDULE VIEW
+    function renderScheduleView() {
+      const stats = calculateWeekStats();
+      document.getElementById('sched-week-pill').textContent = `Hafta #${appState.weekNumber}`;
+      document.getElementById('sched-progress-text').textContent = `${stats.percent}% bajarildi (${stats.completed}/${stats.total})`;
+
+      // Sync Settings Inputs
+      document.getElementById('setting-experience').value = appState.settings.experience;
+      document.getElementById('setting-goal').value = appState.settings.goal;
+      document.getElementById('setting-time').value = appState.settings.startTime;
+      document.getElementById('setting-duration').value = appState.settings.duration;
+
+      // Next Week Button State
+      const nextBtn = document.getElementById('sched-next-week-btn');
+      if (stats.percent === 100) {
+        nextBtn.disabled = false;
+        nextBtn.className = 'py-3 px-5 rounded-2xl font-bold text-sm transition-all flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-blue-600 hover:from-emerald-400 hover:to-blue-500 text-white shadow-lg shadow-emerald-500/30 cursor-pointer animate-pulse';
+        nextBtn.innerHTML = `<span>Keyingi hafta (Hafta #${appState.weekNumber + 1}) →</span>`;
+      } else {
+        nextBtn.disabled = true;
+        nextBtn.className = 'py-3 px-5 rounded-2xl font-bold text-sm transition-all flex items-center gap-2 bg-slate-800 text-slate-500 border border-white/10 cursor-not-allowed';
+        nextBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg> <span>Keyingi hafta</span>`;
+      }
+
+      // Render Day Selector Pills (Dush - Yak)
+      document.getElementById('selected-days-count-label').textContent = `${appState.selectedDays.length} kun tanlangan`;
+      const pillsContainer = document.getElementById('day-selector-pills');
+      pillsContainer.innerHTML = DAYS_CONFIG.map(day => {
+        const isSelected = appState.selectedDays.includes(day.id);
+        return `
+          <button onclick="toggleWorkoutDay('${day.id}')" class="py-3 px-3 rounded-2xl border text-left transition-all flex items-center justify-between ${
+            isSelected
+              ? 'bg-gradient-to-br from-blue-600/30 to-purple-600/30 border-blue-400/50 text-white shadow-md shadow-blue-500/15'
+              : 'bg-slate-900/60 border-white/10 text-slate-400 hover:border-white/25 hover:text-white'
+          }">
+            <div>
+              <span class="block text-xs font-extrabold">${day.full}</span>
+              <span class="block text-[10px] ${isSelected ? 'text-blue-300' : 'text-slate-500'}">${isSelected ? appState.settings.startTime : 'Dam olish'}</span>
+            </div>
+            <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold ${
+              isSelected ? 'bg-blue-500 text-white' : 'bg-slate-800 text-slate-500'
+            }">
+              ${isSelected ? '✓' : '+'}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      // Render Workout Days & Rest Days
+      const container = document.getElementById('schedule-days-container');
+      container.innerHTML = DAYS_CONFIG.map(day => {
+        const exercises = stats.plan[day.id] || [];
+        const dStat = stats.perDayStats[day.id];
+
+        // Rest Day Card
+        if (exercises.length === 0) {
+          return `
+            <div class="glass-card rounded-2xl p-4 sm:p-5 border border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 opacity-80">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-slate-800/90 text-slate-400 flex items-center justify-center font-display font-bold text-sm">
+                  ${day.short}
+                </div>
+                <div>
+                  <h4 class="font-display font-bold text-base text-slate-200">${day.full} — Dam olish kuni</h4>
+                  <p class="text-xs text-slate-400">Mushaklar tiklanishi, cho‘zilish (stretching) va 8 soatlik sifatli uyqu.</p>
+                </div>
+              </div>
+              <span class="self-start sm:self-center text-xs font-semibold px-3 py-1 rounded-full bg-slate-800 text-slate-400 border border-white/5">
+                Active Recovery
+              </span>
+            </div>
+          `;
+        }
+
+        // Active Workout Day Card
+        const targetMusclesText = [...new Set(exercises.map(e => e.muscle))].join(' • ');
+        return `
+          <div class="glass-card rounded-3xl p-5 sm:p-6 border ${dStat.percent === 100 ? 'border-emerald-500/40' : 'border-blue-500/25'}">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-white/10">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl ${dStat.percent === 100 ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' : 'bg-gradient-to-br from-blue-600 to-purple-600 text-white'} border border-white/10 flex items-center justify-center font-display font-extrabold text-sm shadow-lg">
+                  ${day.short}
+                </div>
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h3 class="font-display text-lg sm:text-xl font-extrabold text-white">${day.full}</h3>
+                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                      ${targetMusclesText}
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-400 mt-0.5">
+                    Soat <strong class="text-slate-200">${appState.settings.startTime}</strong> • Davomiyligi: ${appState.settings.duration}
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <div class="text-right">
+                  <span class="text-xs font-bold ${dStat.percent === 100 ? 'text-emerald-400' : 'text-blue-400'}">
+                    ${dStat.completed}/${dStat.total} mashq (${dStat.percent}%)
+                  </span>
+                  <div class="w-28 h-2 bg-slate-800 rounded-full overflow-hidden mt-1">
+                    <div class="h-full transition-all duration-300 ${dStat.percent === 100 ? 'bg-emerald-500' : 'bg-blue-500'}" style="width: ${dStat.percent}%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Exercises List with Checkboxes -->
+            <div class="space-y-3">
+              ${exercises.map(ex => {
+                const checkKey = `w${appState.weekNumber}_${day.id}_${ex.id}`;
+                const isChecked = !!appState.completedExercises[checkKey];
+                const muscleObj = MUSCLE_GROUPS.find(m => m.id === ex.muscle);
+                const adaptedSets = getAdaptedPrescription(ex);
+                const adaptedRest = getAdaptedRest(ex);
+
+                return `
+                  <div class="p-4 rounded-2xl transition-all border flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                    isChecked
+                      ? 'bg-emerald-950/25 border-emerald-500/30'
+                      : 'bg-slate-900/75 border-white/10 hover:border-blue-500/35'
+                  }">
+                    <div class="flex items-start sm:items-center gap-3.5">
+                      <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleExerciseCheck('${checkKey}')" class="custom-checkbox mt-0.5 sm:mt-0" aria-label="${ex.name}">
+                      <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                          <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-blue-500/15 text-blue-300 border border-blue-500/20">
+                            ${muscleObj ? muscleObj.label : ex.muscle}
+                          </span>
+                          <span class="text-xs text-slate-400 font-medium">${adaptedSets} • Dam: ${adaptedRest}s</span>
+                        </div>
+                        <h4 class="font-display font-bold text-sm sm:text-base mt-1 ${isChecked ? 'line-through text-slate-400' : 'text-white'}">
+                          ${ex.name}
+                        </h4>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 self-end sm:self-center">
+                      <button onclick="openExerciseModal('${ex.id}')" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-blue-600/25 text-blue-300 hover:text-white border border-white/10 text-xs font-semibold transition-all flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Texnika va Taymer
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // RENDER EXERCISE CATALOG
+    function renderCatalog() {
+      const chipsContainer = document.getElementById('muscle-filter-chips');
+      const allFilters = [{ id: 'All', label: 'Barcha mushaklar (28)' }, ...MUSCLE_GROUPS];
+      chipsContainer.innerHTML = allFilters.map(f => {
+        const active = activeCatalogFilter === f.id;
+        return `
+          <button onclick="setCatalogFilter('${f.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
+            active
+              ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-md shadow-blue-500/25'
+              : 'bg-slate-900/80 text-slate-400 hover:text-white border border-white/10'
+          }">
+            ${f.label}
+          </button>
+        `;
+      }).join('');
+
+      const query = (document.getElementById('catalog-search').value || '').toLowerCase().trim();
+      const filtered = EXERCISES_DB.filter(ex => {
+        const matchMuscle = activeCatalogFilter === 'All' || ex.muscle === activeCatalogFilter;
+        const matchQuery = !query || ex.name.toLowerCase().includes(query) || ex.muscle.toLowerCase().includes(query);
+        return matchMuscle && matchQuery;
+      });
+
+      const grid = document.getElementById('catalog-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full glass-card rounded-3xl p-10 text-center text-slate-400">So‘rovingiz bo‘yicha mashq topilmadi.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(ex => {
+        const muscleObj = MUSCLE_GROUPS.find(m => m.id === ex.muscle);
+        return `
+          <div class="glass-card glass-card-hover rounded-3xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="h-32 rounded-2xl bg-slate-950/90 border border-white/5 mb-4 flex items-center justify-center overflow-hidden">
+                ${getExerciseSVG(ex.animType)}
+              </div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/25">
+                  ${muscleObj ? muscleObj.label : ex.muscle}
+                </span>
+                <span class="text-xs text-purple-300 font-semibold">${getAdaptedRest(ex)}s dam</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-white mb-1.5">${ex.name}</h3>
+              <p class="text-xs text-slate-400 line-clamp-2 mb-4">${ex.desc}</p>
+            </div>
+
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-200">${getAdaptedPrescription(ex)}</span>
+              <button onclick="openExerciseModal('${ex.id}')" class="px-3.5 py-2 rounded-xl bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white text-xs font-bold border border-blue-500/30 transition-all">
+                Batafsil →
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // RENDER CALENDAR & HISTORY
+    function renderCalendarAndHistory() {
+      const stats = calculateWeekStats();
+      document.getElementById('calendar-week-title').textContent = `Hafta #${appState.weekNumber} Rejasi`;
+
+      const calGrid = document.getElementById('calendar-grid');
+      calGrid.innerHTML = DAYS_CONFIG.map(day => {
+        const exList = stats.plan[day.id] || [];
+        const dStat = stats.perDayStats[day.id];
+        const isWorkout = exList.length > 0;
+
+        return `
+          <div class="p-4 rounded-2xl border flex flex-col justify-between min-h-[175px] ${
+            isWorkout
+              ? dStat.percent === 100
+                ? 'bg-emerald-950/30 border-emerald-500/40'
+                : 'bg-gradient-to-b from-blue-950/40 to-slate-900/90 border-blue-500/30'
+              : 'bg-slate-900/50 border-white/5 opacity-75'
+          }">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-display font-extrabold text-sm text-white">${day.full}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                  isWorkout ? 'bg-blue-500/20 text-blue-300' : 'bg-slate-800 text-slate-400'
+                }">
+                  ${isWorkout ? appState.settings.startTime : 'Dam'}
+                </span>
+              </div>
+              ${
+                isWorkout
+                  ? `<div class="space-y-1.5 mt-3">
+                      ${exList.map(e => `<div class="text-[11px] text-slate-300 bg-white/5 px-2 py-1 rounded-lg truncate">• ${e.muscle}: ${e.name}</div>`).join('')}
+                    </div>`
+                  : `<p class="text-xs text-slate-500 mt-4">Dam olish va tiklanish kuni</p>`
+              }
+            </div>
+
+            <div class="mt-4 pt-2 border-t border-white/10 flex items-center justify-between text-[11px] font-bold">
+              <span class="${isWorkout ? (dStat.percent === 100 ? 'text-emerald-400' : 'text-blue-400') : 'text-slate-500'}">
+                ${isWorkout ? `${dStat.percent}% bajarildi` : 'Tiklanish'}
+              </span>
+              ${isWorkout && dStat.percent === 100 ? '<span class="text-emerald-400">✓</span>' : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // History List
+      const historyContainer = document.getElementById('history-list');
+      if (appState.history.length === 0) {
+        historyContainer.innerHTML = `
+          <div class="p-8 rounded-2xl bg-slate-900/60 border border-white/5 text-center">
+            <p class="text-sm font-semibold text-slate-300">Hali yakunlangan haftalar mavjud emas</p>
+            <p class="text-xs text-slate-500 mt-1">Hafta #${appState.weekNumber} mashqlarini 100% bajaring va "Keyingi hafta" tugmasini bosing.</p>
+          </div>
+        `;
+      } else {
+        historyContainer.innerHTML = [...appState.history].reverse().map(item => `
+          <div class="p-4 rounded-2xl bg-slate-900/80 border border-emerald-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-display font-extrabold">
+                #${item.week}
+              </div>
+              <div>
+                <h4 class="font-display font-bold text-white text-sm sm:text-base">Hafta #${item.week} — Muvaffaqiyatli yakunlandi</h4>
+                <p class="text-xs text-slate-400">Sana: ${item.completedDate} • Kunlar: ${item.daysSummary}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                ${item.exercisesCount} mashq (100%)
+              </span>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // 9. INTERACTIVE ACTIONS & EVENT HANDLERS
+    function switchTab(tabName) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      // Desktop Nav Styling
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === tabName) {
+          btn.className = 'nav-btn w-full flex items-center justify-between px-4 py-3.5 rounded-2xl text-sm font-semibold transition-all bg-blue-600/20 text-blue-400 border border-blue-500/30';
+        } else {
+          btn.className = 'nav-btn w-full flex items-center justify-between px-4 py-3.5 rounded-2xl text-sm font-semibold text-slate-400 hover:text-white hover:bg-white/5 transition-all';
+        }
+      });
+
+      // Mobile Nav Styling
+      document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+        if (btn.dataset.nav === tabName) {
+          btn.classList.remove('text-slate-400');
+          btn.classList.add('text-blue-400');
+        } else {
+          btn.classList.remove('text-blue-400');
+          btn.classList.add('text-slate-400');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleWorkoutDay(dayId) {
+      const idx = appState.selectedDays.indexOf(dayId);
+      if (idx > -1) {
+        if (appState.selectedDays.length === 1) {
+          showToast('Kamida 1 ta mashg‘ulot kuni tanlangan bo‘lishi shart!', 'warning');
+          return;
+        }
+        appState.selectedDays.splice(idx, 1);
+      } else {
+        appState.selectedDays.push(dayId);
+      }
+      saveState();
+      renderAll();
+      showToast('Mashg‘ulot kunlari yangilandi va mushaklar qayta taqsimlandi.', 'info');
+    }
+
+    function updateSettings() {
+      appState.settings.experience = document.getElementById('setting-experience').value;
+      appState.settings.goal = document.getElementById('setting-goal').value;
+      appState.settings.startTime = document.getElementById('setting-time').value || '17:30';
+      appState.settings.duration = document.getElementById('setting-duration').value;
+      saveState();
+      renderAll();
+      showToast('Shaxsiy sozlamalar saqlandi!', 'success');
+    }
+
+    function toggleExerciseCheck(checkKey) {
+      if (appState.completedExercises[checkKey]) {
+        delete appState.completedExercises[checkKey];
+      } else {
+        appState.completedExercises[checkKey] = true;
+      }
+      saveState();
+      renderAll();
+
+      const stats = calculateWeekStats();
+      if (stats.percent === 100 && !appState.celebratedWeeks[appState.weekNumber]) {
+        appState.celebratedWeeks[appState.weekNumber] = true;
+        saveState();
+        triggerCelebration();
+      }
+    }
+
+    function advanceToNextWeek() {
+      const stats = calculateWeekStats();
+      if (stats.percent < 100) {
+        showToast('Keyingi haftaga o‘tish uchun avval barcha mashqlarni bajaring!', 'warning');
+        return;
+      }
+
+      const now = new Date();
+      const dateStr = `${String(now.getDate()).padStart(2, '0')}.${String(now.getMonth() + 1).padStart(2, '0')}.${now.getFullYear()}`;
+      const daysSummary = DAYS_CONFIG.filter(d => appState.selectedDays.includes(d.id)).map(d => d.short).join(', ');
+
+      appState.history.push({
+        week: appState.weekNumber,
+        completedDate: dateStr,
+        exercisesCount: stats.total,
+        daysSummary
+      });
+
+      appState.weekNumber += 1;
+      saveState();
+      renderAll();
+      showToast(`Hafta #${appState.weekNumber} ochildi! Yangi mashqlar yuklandi.`, 'success');
+    }
+
+    // Water Intake Functions
+    function updateWater(delta) {
+      appState.waterMl = Math.max(0, Math.min(5000, appState.waterMl + delta));
+      saveState();
+      renderDashboard();
+      if (delta > 0) {
+        showToast(`+250 ml suv qo‘shildi! Jami: ${appState.waterMl} ml`, 'info');
+      }
+    }
+
+    function toggleWaterReminder() {
+      appState.waterReminder = document.getElementById('water-reminder-toggle').checked;
+      saveState();
+      showToast(appState.waterReminder ? 'Suv ichish eslatmasi yoqildi' : 'Suv ichish eslatmasi o‘chirildi', 'info');
+    }
+
+    // Custom Goals Functions
+    function renderGoalsList() {
+      const list = document.getElementById('goals-list');
+      list.innerHTML = appState.customGoals.map(g => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-900/80 border border-white/5">
+          <label class="flex items-center gap-2.5 cursor-pointer flex-1">
+            <input type="checkbox" ${g.done ? 'checked' : ''} onchange="toggleCustomGoal(${g.id})" class="custom-checkbox !w-5 !h-5 !rounded-md">
+            <span class="text-xs sm:text-sm ${g.done ? 'line-through text-slate-500' : 'text-slate-200'}">${g.text}</span>
+          </label>
+          <button onclick="deleteCustomGoal(${g.id})" class="text-slate-500 hover:text-rose-400 px-1.5 text-xs">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function addCustomGoal(e) {
+      e.preventDefault();
+      const input = document.getElementById('new-goal-input');
+      const text = input.value.trim();
+      if (!text) return;
+      appState.customGoals.unshift({ id: Date.now(), text, done: false });
+      input.value = '';
+      saveState();
+      renderGoalsList();
+      showToast('Yangi fitness maqsad qo‘shildi!', 'success');
+    }
+
+    function toggleCustomGoal(id) {
+      const goal = appState.customGoals.find(g => g.id === id);
+      if (goal) goal.done = !goal.done;
+      saveState();
+      renderGoalsList();
+    }
+
+    function deleteCustomGoal(id) {
+      appState.customGoals = appState.customGoals.filter(g => g.id !== id);
+      saveState();
+      renderGoalsList();
+    }
+
+    function setCatalogFilter(muscleId) {
+      activeCatalogFilter = muscleId;
+      renderCatalog();
+    }
+
+    // Exercise Modal & Rest Timer
+    function openExerciseModal(exId) {
+      const ex = EXERCISES_DB.find(e => e.id === exId);
+      if (!ex) return;
+      const muscleObj = MUSCLE_GROUPS.find(m => m.id === ex.muscle);
+      const restSec = getAdaptedRest(ex);
+
+      document.getElementById('modal-muscle-badge').textContent = muscleObj ? muscleObj.label : ex.muscle;
+      document.getElementById('modal-ex-name').textContent = ex.name;
+      document.getElementById('modal-ex-animation').innerHTML = getExerciseSVG(ex.animType);
+      document.getElementById('modal-ex-sets').textContent = getAdaptedPrescription(ex);
+      document.getElementById('modal-ex-rest').textContent = `${restSec} soniya`;
+      document.getElementById('modal-ex-level').textContent = appState.settings.experience;
+      document.getElementById('modal-ex-desc').textContent = ex.desc;
+
+      restTimerInitial = restSec;
+      resetRestTimer();
+
+      const modal = document.getElementById('exercise-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeExerciseModal() {
+      clearInterval(restTimerInterval);
+      isTimerRunning = false;
+      const modal = document.getElementById('exercise-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function formatSeconds(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function toggleRestTimer() {
+      const btn = document.getElementById('rest-timer-start-btn');
+      if (isTimerRunning) {
+        clearInterval(restTimerInterval);
+        isTimerRunning = false;
+        btn.textContent = 'Davom etish';
+      } else {
+        isTimerRunning = true;
+        btn.textContent = 'To‘xtatish';
+        restTimerInterval = setInterval(() => {
+          restTimerRemaining--;
+          document.getElementById('rest-timer-display').textContent = formatSeconds(Math.max(0, restTimerRemaining));
+          if (restTimerRemaining <= 0) {
+            clearInterval(restTimerInterval);
+            isTimerRunning = false;
+            btn.textContent = 'Boshlash';
+            showToast('Dam olish vaqti tugadi! Keyingi setni boshlang 💪', 'success');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetRestTimer() {
+      clearInterval(restTimerInterval);
+      isTimerRunning = false;
+      restTimerRemaining = restTimerInitial;
+      document.getElementById('rest-timer-display').textContent = formatSeconds(restTimerRemaining);
+      document.getElementById('rest-timer-start-btn').textContent = 'Boshlash';
+    }
+
+    // Reset Plan Modals
+    function openResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmResetPlan() {
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      closeResetModal();
+      renderAll();
+      showToast('Reja 1-haftadan boshlab qayta tiklandi!', 'info');
+    }
+
+    // Celebration & Confetti
+    function triggerCelebration() {
+      document.getElementById('celebration-text').textContent =
+        `Siz Hafta #${appState.weekNumber} dagi barcha mashqlarni 100% bajardingiz! Endi yangi mashqlar bilan Hafta #${appState.weekNumber + 1} ga o‘tishingiz mumkin.`;
+      const modal = document.getElementById('celebration-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      launchConfetti();
+    }
+
+    function closeCelebrationModal() {
+      const modal = document.getElementById('celebration-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#3B82F6', '#8B5CF6', '#10B981', '#06B6D4', '#F59E0B'];
+      const particles = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        r: Math.random() * 6 + 4,
+        d: Math.random() * 4 + 2,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        tilt: Math.random() * 10 - 5
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          ctx.beginPath();
+          ctx.fillStyle = p.color;
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          p.y += p.d;
+          p.x += Math.sin(frames * 0.05) * 1.5;
+        });
+        frames++;
+        if (frames < 160) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      draw();
+    }
+
+    // Toast Helper
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const borderCol = type === 'success' ? 'border-emerald-500/40' : type === 'warning' ? 'border-amber-500/40' : 'border-blue-500/40';
+      toast.className = `glass-card ${borderCol} px-4 py-3 rounded-2xl text-xs font-semibold text-white shadow-xl pointer-events-auto transition-all`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      setInterval(updateDateTimeUZ, 30000);
+    });
+  </script>
+</body>
+</html>
